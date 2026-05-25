@@ -1,23 +1,23 @@
 #!/bin/bash
 #
-# Codex Installation Script for Claude Skills Library
+# Script de Instalación de Codex para la Biblioteca de Skills de Claude
 #
-# Installs skills from this repository to your local Codex skills directory.
-# Follows symlinks to copy actual skill contents.
+# Instala skills de este repositorio en tu directorio local de skills de Codex.
+# Sigue los enlaces simbólicos para copiar los contenidos reales del skill.
 #
-# Usage:
-#   ./scripts/codex-install.sh [--all | --category <name> | --skill <name>]
+# Uso:
+#   ./scripts/codex-install.sh [--all | --category <nombre> | --skill <nombre>]
 #
-# Options:
-#   --all             Install all skills (default)
-#   --category <name> Install skills from a specific category
-#   --skill <name>    Install a single skill by name
-#   --list            List available skills and categories
-#   --dry-run         Show what would be installed without making changes
-#   --help            Show this help message
+# Opciones:
+#   --all             Instalar todos los skills (por defecto)
+#   --category <nombre> Instalar skills de una categoría específica
+#   --skill <nombre>  Instalar un único skill por nombre
+#   --list            Listar skills y categorías disponibles
+#   --dry-run         Mostrar qué se instalaría sin realizar cambios
+#   --help            Mostrar este mensaje de ayuda
 #
-# Examples:
-#   ./scripts/codex-install.sh                    # Install all skills
+# Ejemplos:
+#   ./scripts/codex-install.sh                    # Instala todos los skills
 #   ./scripts/codex-install.sh --category marketing
 #   ./scripts/codex-install.sh --skill content-creator
 #   ./scripts/codex-install.sh --list
@@ -25,21 +25,21 @@
 
 set -e
 
-# Configuration
+# Configuración
 CODEX_SKILLS_DIR="${CODEX_SKILLS_DIR:-$HOME/.codex/skills}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 CODEX_SKILLS_SRC="$REPO_ROOT/.codex/skills"
 CODEX_INDEX="$REPO_ROOT/.codex/skills-index.json"
 
-# Colors for output
+# Colores para la salida
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-# Print colored output
+# Imprimir salida con color
 print_info() {
     echo -e "${BLUE}[INFO]${NC} $1"
 }
@@ -56,32 +56,32 @@ print_error() {
     echo -e "${RED}[ERROR]${NC} $1"
 }
 
-# Show help
+# Mostrar ayuda
 show_help() {
     head -35 "$0" | tail -30
     exit 0
 }
 
-# Check prerequisites
+# Comprobar requisitos previos
 check_prerequisites() {
     if [[ ! -d "$CODEX_SKILLS_SRC" ]]; then
-        print_error "Codex skills directory not found: $CODEX_SKILLS_SRC"
-        print_info "Run 'python scripts/sync-codex-skills.py' first to generate symlinks."
+        print_error "Directorio de skills de Codex no encontrado: $CODEX_SKILLS_SRC"
+        print_info "Ejecuta 'python scripts/sync-codex-skills.py' primero para generar los enlaces."
         exit 1
     fi
 
     if [[ ! -f "$CODEX_INDEX" ]]; then
-        print_warning "skills-index.json not found. Some features may be limited."
+        print_warning "skills-index.json no encontrado. Algunas características pueden estar limitadas."
     fi
 }
 
-# List available skills
+# Listar skills disponibles
 list_skills() {
-    print_info "Available skills in $CODEX_SKILLS_SRC:"
+    print_info "Skills disponibles en $CODEX_SKILLS_SRC:"
     echo ""
 
     if [[ -f "$CODEX_INDEX" ]] && command -v python3 &> /dev/null; then
-        # Use Python to parse JSON and display nicely
+        # Usar Python para analizar JSON y mostrarlo ordenadamente
         python3 << 'EOF'
 import json
 import sys
@@ -90,13 +90,13 @@ try:
     with open('$CODEX_INDEX'.replace('$CODEX_INDEX', '''$CODEX_INDEX'''), 'r') as f:
         index = json.load(f)
 
-    print("Categories:")
+    print("Categorías:")
     print("-" * 50)
     for cat, info in index.get('categories', {}).items():
         print(f"  {cat}: {info['count']} skills")
 
     print()
-    print("Skills by category:")
+    print("Skills por categoría:")
     print("-" * 50)
 
     current_cat = None
@@ -107,11 +107,11 @@ try:
         print(f"    - {skill['name']}: {skill['description'][:60]}...")
 
 except Exception as e:
-    print(f"Error parsing index: {e}")
+    print(f"Error al analizar el índice: {e}")
     sys.exit(1)
 EOF
     else
-        # Fallback to simple listing
+        # Alternativa a lista simple
         for skill in "$CODEX_SKILLS_SRC"/*; do
             if [[ -L "$skill" ]] && [[ -e "$skill/SKILL.md" ]]; then
                 echo "  - $(basename "$skill")"
@@ -122,47 +122,47 @@ EOF
     exit 0
 }
 
-# Install a single skill
+# Instalar un único skill
 install_skill() {
     local skill_name="$1"
     local dry_run="$2"
     local skill_src="$CODEX_SKILLS_SRC/$skill_name"
     local skill_dest="$CODEX_SKILLS_DIR/$skill_name"
 
-    # Check if skill exists
+    # Comprobar si el skill existe
     if [[ ! -e "$skill_src" ]]; then
-        print_error "Skill not found: $skill_name"
+        print_error "Skill no encontrado: $skill_name"
         return 1
     fi
 
-    # Check if it's a valid skill (has SKILL.md)
+    # Comprobar si es un skill válido (tiene SKILL.md)
     if [[ ! -e "$skill_src/SKILL.md" ]]; then
-        print_error "Invalid skill (no SKILL.md): $skill_name"
+        print_error "Skill inválido (sin SKILL.md): $skill_name"
         return 1
     fi
 
     if [[ "$dry_run" == "true" ]]; then
-        print_info "[DRY RUN] Would install: $skill_name -> $skill_dest"
+        print_info "[SIMULACIÓN] Se instalaría: $skill_name -> $skill_dest"
         return 0
     fi
 
-    # Create destination directory
+    # Crear directorio de destino
     mkdir -p "$CODEX_SKILLS_DIR"
 
-    # Remove existing installation
+    # Eliminar instalación existente
     if [[ -e "$skill_dest" ]]; then
-        print_info "Updating existing skill: $skill_name"
+        print_info "Actualizando skill existente: $skill_name"
         rm -rf "$skill_dest"
     fi
 
-    # Copy skill (following symlinks with -L)
+    # Copiar skill (siguiendo enlaces simbólicos con -L)
     cp -rL "$skill_src" "$skill_dest"
 
-    print_success "Installed: $skill_name"
+    print_success "Instalado: $skill_name"
     return 0
 }
 
-# Install skills by category
+# Instalar skills por categoría
 install_category() {
     local category="$1"
     local dry_run="$2"
@@ -170,13 +170,13 @@ install_category() {
     local failed=0
 
     if [[ ! -f "$CODEX_INDEX" ]]; then
-        print_error "skills-index.json required for category installation"
+        print_error "Se requiere skills-index.json para la instalación por categoría"
         exit 1
     fi
 
-    print_info "Installing skills from category: $category"
+    print_info "Instalando skills de la categoría: $category"
 
-    # Get skills for this category from index
+    # Obtener skills para esta categoría desde el índice
     local skills
     skills=$(python3 -c "
 import json
@@ -188,7 +188,7 @@ for skill in index.get('skills', []):
 ")
 
     if [[ -z "$skills" ]]; then
-        print_error "No skills found for category: $category"
+        print_error "No se encontraron skills para la categoría: $category"
         exit 1
     fi
 
@@ -201,16 +201,16 @@ for skill in index.get('skills', []):
     done <<< "$skills"
 
     echo ""
-    print_info "Category '$category' complete: $installed installed, $failed failed"
+    print_info "Categoría '$category' completada: $installed instalados, $failed fallidos"
 }
 
-# Install all skills
+# Instalar todos los skills
 install_all() {
     local dry_run="$1"
     local installed=0
     local failed=0
 
-    print_info "Installing all skills to: $CODEX_SKILLS_DIR"
+    print_info "Instalando todos los skills en: $CODEX_SKILLS_DIR"
     echo ""
 
     for skill in "$CODEX_SKILLS_SRC"/*; do
@@ -227,22 +227,22 @@ install_all() {
     done
 
     echo ""
-    print_info "Installation complete: $installed installed, $failed failed"
+    print_info "Instalación completada: $installed instalados, $failed fallidos"
 
     if [[ "$dry_run" != "true" ]]; then
         echo ""
-        print_success "Skills installed to: $CODEX_SKILLS_DIR"
-        print_info "Verify with: ls $CODEX_SKILLS_DIR"
+        print_success "Skills instalados en: $CODEX_SKILLS_DIR"
+        print_info "Verifica con: ls $CODEX_SKILLS_DIR"
     fi
 }
 
-# Main
+# Principal
 main() {
     local mode="all"
     local target=""
     local dry_run="false"
 
-    # Parse arguments
+    # Analizar argumentos
     while [[ $# -gt 0 ]]; do
         case $1 in
             --all)
@@ -271,7 +271,7 @@ main() {
                 show_help
                 ;;
             *)
-                print_error "Unknown option: $1"
+                print_error "Opción desconocida: $1"
                 show_help
                 ;;
         esac
@@ -280,7 +280,7 @@ main() {
     # Banner
     echo ""
     echo "========================================"
-    echo "  Claude Skills - Codex Installer"
+    echo "  Skills de Claude - Instalador de Codex"
     echo "========================================"
     echo ""
 
@@ -292,14 +292,14 @@ main() {
             ;;
         skill)
             if [[ -z "$target" ]]; then
-                print_error "Skill name required"
+                print_error "Nombre de skill requerido"
                 exit 1
             fi
             install_skill "$target" "$dry_run"
             ;;
         category)
             if [[ -z "$target" ]]; then
-                print_error "Category name required"
+                print_error "Nombre de categoría requerido"
                 exit 1
             fi
             install_category "$target" "$dry_run"

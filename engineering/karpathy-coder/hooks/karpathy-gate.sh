@@ -1,13 +1,13 @@
 #!/bin/bash
-# Karpathy Gate — pre-commit hook (non-blocking)
+# Puerta de Karpathy — hook pre-commit (no bloqueante)
 #
-# Runs complexity_checker and diff_surgeon on staged files. Prints warnings
-# but does NOT block the commit — the goal is awareness, not enforcement.
+# Ejecuta complexity_checker y diff_surgeon en archivos preparados. Muestra advertencias
+# pero NO bloquea el commit — el objetivo es la concienciación, no la imposición.
 #
-# To install as a Husky pre-commit hook:
+# Para instalar como un hook pre-commit de Husky:
 #   npx husky add .husky/pre-commit "bash path/to/karpathy-gate.sh"
 #
-# To install as a Claude Code PostToolUse hook (in .claude/settings.json):
+# Para instalar como un hook PostToolUse de Claude Code (en .claude/settings.json):
 #   {
 #     "hooks": {
 #       "PostToolUse": [{
@@ -24,25 +24,25 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)/scripts"
 
-# Only run on git commit operations
+# Solo ejecutar en operaciones de git commit
 if [ -z "$(git diff --staged --name-only 2>/dev/null)" ]; then
     exit 0
 fi
 
-echo "--- Karpathy Gate ---"
+echo "--- Puerta de Karpathy ---"
 
-# Get changed Python/TS files
+# Obtener archivos Python/TS modificados
 CHANGED_FILES=$(git diff --staged --name-only --diff-filter=ACMR | grep -E '\.(py|ts|tsx|js|jsx)$' || true)
 
 if [ -n "$CHANGED_FILES" ]; then
-    echo "[simplicity] checking complexity..."
+    echo "[simplicidad] comprobando complejidad..."
     for f in $CHANGED_FILES; do
         python3 "$SCRIPT_DIR/complexity_checker.py" "$f" --threshold medium 2>/dev/null | grep -E "^\s+\[WARN\]" || true
     done
 fi
 
-echo "[surgical] checking diff noise..."
+echo "[quirúrgico] comprobando ruido en diferencias..."
 python3 "$SCRIPT_DIR/diff_surgeon.py" 2>/dev/null | grep -E "Noise ratio:|Verdict:" || true
 
-echo "--- /Karpathy Gate ---"
+echo "--- /Puerta de Karpathy ---"
 exit 0

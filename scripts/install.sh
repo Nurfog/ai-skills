@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Usage:
-#   ./scripts/install.sh --tool <name> [--target <dir>] [--force] [--help]
+# Uso:
+#   ./scripts/install.sh --tool <nombre> [--target <dir>] [--force] [--help]
 #
-# Installs converted skills into the appropriate location.
-# --target overrides the default install path.
+# Instala los skills convertidos en la ubicación adecuada.
+# --target anula la ruta de instalación por defecto.
 
 set -euo pipefail
 
@@ -34,13 +34,13 @@ err() {
 usage() {
   cat <<'USAGE'
 Usage:
-  ./scripts/install.sh --tool <name> [--target <dir>] [--force] [--help]
+  ./scripts/install.sh --tool <nombre> [--target <dir>] [--force] [--help]
 
-Tools:
+Herramientas:
   antigravity, cursor, aider, kilocode, windsurf, opencode, augment
 
-Examples:
-  ./scripts/install.sh --tool cursor --target /path/to/project
+Ejemplos:
+  ./scripts/install.sh --tool cursor --target /ruta/al/proyecto
   ./scripts/install.sh --tool antigravity
   ./scripts/install.sh --tool aider --force
 USAGE
@@ -87,8 +87,8 @@ install_antigravity() {
   fi
 
   if [[ ! -d "$src_root" ]]; then
-    err "Missing source directory: $src_root"
-    err "Run ./scripts/convert.sh --tool antigravity first."
+    err "Directorio de origen faltante: $src_root"
+    err "Ejecuta ./scripts/convert.sh --tool antigravity primero."
     exit 1
   fi
 
@@ -109,8 +109,8 @@ install_antigravity() {
     local dst_skill="${dst_root}/${skill_name}"
 
     if [[ -e "$dst_skill" ]]; then
-      if ! confirm_overwrite "Overwrite existing ${dst_skill}?"; then
-        warn "Skipped ${dst_skill}"
+      if ! confirm_overwrite "¿Sobrescribir ${dst_skill} existente?"; then
+        warn "Omitido ${dst_skill}"
         continue
       fi
       rm -rf "$dst_skill"
@@ -120,7 +120,7 @@ install_antigravity() {
     count=$((count + 1))
   done
 
-  ok "Installed ${count} skill directories to ${dst_root}"
+  ok "Instalados ${count} directorios de skills en ${dst_root}"
 }
 
 install_flat_rules_tool() {
@@ -133,14 +133,14 @@ install_flat_rules_tool() {
   local dst_dir="${base_target}/${subdir}"
 
   if [[ ! -d "$src_dir" ]]; then
-    err "Missing source directory: $src_dir"
-    err "Run ./scripts/convert.sh --tool ${tool} first."
+    err "Directorio de origen faltante: $src_dir"
+    err "Ejecuta ./scripts/convert.sh --tool ${tool} primero."
     exit 1
   fi
 
   if [[ -d "$dst_dir" ]] && [[ "$(find "$dst_dir" -maxdepth 1 -type f -name "*${ext}" | wc -l | tr -d ' ')" -gt 0 ]]; then
-    if ! confirm_overwrite "${dst_dir} already contains ${ext} files. Overwrite contents?"; then
-      warn "Install cancelled for ${tool}"
+    if ! confirm_overwrite "${dst_dir} ya contiene archivos ${ext}. ¿Sobrescribir contenidos?"; then
+      warn "Instalación cancelada para ${tool}"
       return
     fi
     rm -rf "$dst_dir"
@@ -151,7 +151,7 @@ install_flat_rules_tool() {
 
   local count
   count="$(find "$dst_dir" -maxdepth 1 -type f -name "*${ext}" | wc -l | tr -d ' ')"
-  ok "Installed ${count} files to ${dst_dir}"
+  ok "Instalados ${count} archivos en ${dst_dir}"
 }
 
 install_aider() {
@@ -160,22 +160,22 @@ install_aider() {
   local dst_file="${base_target}/CONVENTIONS.md"
 
   if [[ ! -f "$src_file" ]]; then
-    err "Missing source file: $src_file"
-    err "Run ./scripts/convert.sh --tool aider first."
+    err "Archivo de origen faltante: $src_file"
+    err "Ejecuta ./scripts/convert.sh --tool aider primero."
     exit 1
   fi
 
   mkdir -p "$base_target"
 
   if [[ -f "$dst_file" ]]; then
-    if ! confirm_overwrite "Overwrite existing ${dst_file}?"; then
-      warn "Skipped ${dst_file}"
+    if ! confirm_overwrite "¿Sobrescribir ${dst_file} existente?"; then
+      warn "Omitido ${dst_file}"
       return
     fi
   fi
 
   cp "$src_file" "$dst_file"
-  ok "Installed ${dst_file}"
+  ok "Instalado ${dst_file}"
 }
 
 install_skill_bundle_tool() {
@@ -191,8 +191,8 @@ install_skill_bundle_tool() {
   fi
 
   if [[ -d "$dst_dir" ]] && [[ "$(find "$dst_dir" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" -gt 0 ]]; then
-    if ! confirm_overwrite "${dst_dir} already contains skills. Overwrite contents?"; then
-      warn "Install cancelled for ${tool}"
+    if ! confirm_overwrite "${dst_dir} ya contiene skills. ¿Sobrescribir contenidos?"; then
+      warn "Instalación cancelada para ${tool}"
       return
     fi
     rm -rf "$dst_dir"
@@ -203,7 +203,7 @@ install_skill_bundle_tool() {
 
   local count
   count="$(find "$dst_dir" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
-  ok "Installed ${count} skill directories to ${dst_dir}"
+  ok "Instalados ${count} directorios de skills en ${dst_dir}"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -225,7 +225,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      err "Unknown argument: $1"
+      err "Argumento desconocido: $1"
       usage
       exit 1
       ;;
@@ -233,13 +233,13 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$TOOL" ]]; then
-  err "--tool is required"
+  err "--tool es requerido"
   usage
   exit 1
 fi
 
 if ! is_valid_tool "$TOOL"; then
-  err "Invalid --tool value: ${TOOL}"
+  err "Valor --tool inválido: ${TOOL}"
   usage
   exit 1
 fi
@@ -267,9 +267,9 @@ case "$TOOL" in
     install_skill_bundle_tool "augment"
     ;;
   *)
-    err "Unhandled tool: ${TOOL}"
+    err "Herramienta no manejada: ${TOOL}"
     exit 1
     ;;
 esac
 
-ok "Installation complete for ${TOOL}"
+ok "Instalación completada para ${TOOL}"

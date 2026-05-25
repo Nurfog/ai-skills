@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Usage:
-#   ./scripts/convert.sh [--tool <name>] [--out <dir>] [--help]
+# Uso:
+#   ./scripts/convert.sh [--tool <nombre>] [--out <dir>] [--help]
 #
-# Tools: antigravity, cursor, aider, kilocode, windsurf, opencode, augment, all
-# Default: all
+# Herramientas: antigravity, cursor, aider, kilocode, windsurf, opencode, augment, all
+# Por defecto: all
 
 set -euo pipefail
 
@@ -39,12 +39,12 @@ info() {
 usage() {
   cat <<'USAGE'
 Usage:
-  ./scripts/convert.sh [--tool <name>] [--out <dir>] [--help]
+  ./scripts/convert.sh [--tool <nombre>] [--out <dir>] [--help]
 
-Tools:
+Herramientas:
   antigravity, cursor, aider, kilocode, windsurf, opencode, augment, all
 
-Defaults:
+Por defecto:
   --tool all
   --out  <repo-root>/integrations
 USAGE
@@ -143,7 +143,7 @@ get_skipped() {
   esac
 }
 
-# Prints frontmatter fields as: name<TAB>description
+# Imprime los campos del frontmatter como: name<TAB>description
 extract_frontmatter() {
   local file="$1"
   awk '
@@ -326,58 +326,58 @@ write_tool_readme() {
 
   case "$tool" in
     antigravity)
-      format_line='Directory skill bundles: `SKILL.md` with Antigravity frontmatter (`risk`, `source`, `date_added`) plus copied `scripts/`, `references/`, `templates/` when present.'
-      manual_install='Copy each folder from `integrations/antigravity/<skill-name>/` to `~/.gemini/antigravity/skills/<skill-name>/`.'
-      verify_step='Run `find ~/.gemini/antigravity/skills -name "SKILL.md" | wc -l` and confirm the count, then check your Gemini/Antigravity skill list.'
-      update_step='Re-run `./scripts/convert.sh --tool antigravity` and then reinstall with `./scripts/install.sh --tool antigravity`.'
+      format_line='Paquetes de directorios de skills: `SKILL.md` con frontmatter de Antigravity (`risk`, `source`, `date_added`) más copias de `scripts/`, `references/`, `templates/` cuando estén presentes.'
+      manual_install='Copia cada carpeta desde `integrations/antigravity/<nombre-del-skill>/` a `~/.gemini/antigravity/skills/<nombre-del-skill>/`.'
+      verify_step='Ejecuta `find ~/.gemini/antigravity/skills -name "SKILL.md" | wc -l` y confirma el número, luego revisa tu lista de skills en Gemini/Antigravity.'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool antigravity` y luego reinstala con `./scripts/install.sh --tool antigravity`.'
       ;;
     cursor)
-      format_line='Flat Cursor rules: `rules/<skill-name>.mdc` with Cursor-compatible frontmatter (`description`, `globs`, `alwaysApply`).'
-      manual_install='Copy `integrations/cursor/rules/*.mdc` into your project `.cursor/rules/` directory.'
-      verify_step='Open Cursor rules panel or run `find .cursor/rules -name "*.mdc" | wc -l` in your project.'
-      update_step='Re-run `./scripts/convert.sh --tool cursor` and then reinstall with `./scripts/install.sh --tool cursor --target <project-dir>`.'
+      format_line='Reglas planas de Cursor: `rules/<nombre-del-skill>.mdc` con frontmatter compatible con Cursor (`description`, `globs`, `alwaysApply`).'
+      manual_install='Copia `integrations/cursor/rules/*.mdc` en el directorio `.cursor/rules/` de tu proyecto.'
+      verify_step='Abre el panel de reglas de Cursor o ejecuta `find .cursor/rules -name "*.mdc" | wc -l` en tu proyecto.'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool cursor` y luego reinstala con `./scripts/install.sh --tool cursor --target <dir-proyecto>`.'
       ;;
     aider)
-      format_line='Single conventions file: `CONVENTIONS.md` concatenating all skills with separators and per-skill sections.'
-      manual_install='Copy `integrations/aider/CONVENTIONS.md` into your project root.'
-      verify_step='Run `aider --read CONVENTIONS.md` and confirm sections load (search for `## <skill-name>` entries).'
-      update_step='Re-run `./scripts/convert.sh --tool aider` and reinstall with `./scripts/install.sh --tool aider --target <project-dir>`.'
+      format_line='Archivo único de convenciones: `CONVENTIONS.md` concatenando todos los skills con separadores y secciones por skill.'
+      manual_install='Copia `integrations/aider/CONVENTIONS.md` en la raíz de tu proyecto.'
+      verify_step='Ejecuta `aider --read CONVENTIONS.md` y confirma que las secciones se carguen (busca entradas `## <nombre-del-skill>`).'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool aider` y reinstala con `./scripts/install.sh --tool aider --target <dir-proyecto>`.'
       ;;
     kilocode)
-      format_line='Flat markdown rules: `rules/<skill-name>.md` with a title/description header and no frontmatter.'
-      manual_install='Copy `integrations/kilocode/rules/*.md` into your project `.kilocode/rules/` directory.'
-      verify_step='Run `find .kilocode/rules -name "*.md" | wc -l` in your project and confirm expected count.'
-      update_step='Re-run `./scripts/convert.sh --tool kilocode` and reinstall with `./scripts/install.sh --tool kilocode --target <project-dir>`.'
+      format_line='Reglas planas en markdown: `rules/<nombre-del-skill>.md` con un encabezado de título/descripción y sin frontmatter.'
+      manual_install='Copia `integrations/kilocode/rules/*.md` en el directorio `.kilocode/rules/` de tu proyecto.'
+      verify_step='Ejecuta `find .kilocode/rules -name "*.md" | wc -l` en tu proyecto y confirma el recuento esperado.'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool kilocode` y reinstala con `./scripts/install.sh --tool kilocode --target <dir-proyecto>`.'
       ;;
     windsurf)
-      format_line='Directory skill bundles: `skills/<skill-name>/SKILL.md` using Windsurf-compatible SKILL frontmatter (`name`, `description`) plus copied support folders.'
-      manual_install='Copy each folder from `integrations/windsurf/skills/<skill-name>/` to `.windsurf/skills/<skill-name>/` in your project.'
-      verify_step='Run `find .windsurf/skills -name "SKILL.md" | wc -l` and verify skills are listed in Windsurf.'
-      update_step='Re-run `./scripts/convert.sh --tool windsurf` and reinstall with `./scripts/install.sh --tool windsurf --target <project-dir>`.'
+      format_line='Paquetes de directorios de skills: `skills/<nombre-del-skill>/SKILL.md` usando frontmatter de SKILL compatible con Windsurf (`name`, `description`) más las carpetas de soporte copiadas.'
+      manual_install='Copia cada carpeta desde `integrations/windsurf/skills/<nombre-del-skill>/` a `.windsurf/skills/<nombre-del-skill>/` en tu proyecto.'
+      verify_step='Ejecuta `find .windsurf/skills -name "SKILL.md" | wc -l` y verifica que los skills aparezcan listados en Windsurf.'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool windsurf` y reinstala con `./scripts/install.sh --tool windsurf --target <dir-proyecto>`.'
       ;;
     opencode)
-      format_line='Directory skill bundles: `skills/<skill-name>/SKILL.md` with `compatibility: opencode` plus copied support folders.'
-      manual_install='Copy each folder from `integrations/opencode/skills/<skill-name>/` to `.opencode/skills/<skill-name>/` in your project.'
-      verify_step='Run `find .opencode/skills -name "SKILL.md" | wc -l` and confirm OpenCode shows installed skills.'
-      update_step='Re-run `./scripts/convert.sh --tool opencode` and reinstall with `./scripts/install.sh --tool opencode --target <project-dir>`.'
+      format_line='Paquetes de directorios de skills: `skills/<nombre-del-skill>/SKILL.md` con `compatibility: opencode` más las carpetas de soporte copiadas.'
+      manual_install='Copia cada carpeta desde `integrations/opencode/skills/<nombre-del-skill>/` a `.opencode/skills/<nombre-del-skill>/` en tu proyecto.'
+      verify_step='Ejecuta `find .opencode/skills -name "SKILL.md" | wc -l` y confirma que OpenCode muestra los skills instalados.'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool opencode` y reinstala con `./scripts/install.sh --tool opencode --target <dir-proyecto>`.'
       ;;
     augment)
-      format_line='Directory skill bundles: `skills/<skill-name>/SKILL.md` with Augment-compatible SKILL frontmatter (`name`, `description`) plus copied support folders.'
-      manual_install='Copy each folder from `integrations/augment/skills/<skill-name>/` to `.augment/skills/<skill-name>/` in your project.'
-      verify_step='Run `find .augment/skills -name "SKILL.md" | wc -l` and verify skills are listed in Augment.'
-      update_step='Re-run `./scripts/convert.sh --tool augment` and reinstall with `./scripts/install.sh --tool augment --target <project-dir>`.'
+      format_line='Paquetes de directorios de skills: `skills/<nombre-del-skill>/SKILL.md` con frontmatter de SKILL compatible con Augment (`name`, `description`) más las carpetas de soporte copiadas.'
+      manual_install='Copia cada carpeta desde `integrations/augment/skills/<nombre-del-skill>/` a `.augment/skills/<nombre-del-skill>/` en tu proyecto.'
+      verify_step='Ejecuta `find .augment/skills -name "SKILL.md" | wc -l` y verifica que los skills aparezcan listados en Augment.'
+      update_step='Vuelve a ejecutar `./scripts/convert.sh --tool augment` y reinstala con `./scripts/install.sh --tool augment --target <dir-proyecto>`.'
       ;;
   esac
 
   {
-    printf '# %s Integration\n\n' "$(tool_title "$tool")"
+    printf '# Integración con %s\n\n' "$(tool_title "$tool")"
     printf '![%s](https://img.shields.io/badge/Integration-%s-0A66C2)\n\n' "$tool" "$tool"
-    printf 'This directory contains converted Claude Skills for **%s**.\n\n' "$(tool_title "$tool")"
-    printf '## Included Skills\n\n'
-    printf -- '- **%s** skills generated from this repository.\n\n' "$count"
-    printf '## Format\n\n'
+    printf 'Este directorio contiene Skills de Claude convertidos para **%s**.\n\n' "$(tool_title "$tool")"
+    printf '## Skills Incluidos\n\n'
+    printf -- '- **%s** skills generados desde este repositorio.\n\n' "$count"
+    printf '## Formato\n\n'
     printf '%s\n\n' "$format_line"
-    printf '## Install\n\n'
+    printf '## Instalación\n\n'
     printf '### Manual\n\n'
     printf '%s\n\n' "$manual_install"
     printf '### Script\n\n'
@@ -386,11 +386,11 @@ write_tool_readme() {
     printf 'cd claude-skills\n'
     printf '%s\n' "$script_install"
     printf '```\n\n'
-    printf '## Verify\n\n'
+    printf '## Verificación\n\n'
     printf '%s\n\n' "$verify_step"
-    printf '## Update\n\n'
+    printf '## Actualización\n\n'
     printf '%s\n\n' "$update_step"
-    printf '## Source Repository\n\n'
+    printf '## Repositorio Fuente\n\n'
     printf -- '- https://github.com/alirezarezvani/claude-skills\n'
   } > "${out_dir}/README.md"
 }
@@ -410,7 +410,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      err "Unknown argument: $1"
+      err "Argumento desconocido: $1"
       usage
       exit 1
       ;;
@@ -418,7 +418,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if ! is_valid_tool "$TOOL"; then
-  err "Invalid --tool value: ${TOOL}"
+  err "Valor --tool inválido: ${TOOL}"
   usage
   exit 1
 fi
@@ -436,12 +436,12 @@ SKILLS_TMP="$(mktemp)"
 
 TOTAL_CANDIDATES="$(wc -l < "$SKILLS_TMP" | tr -d ' ')"
 if [[ "$TOTAL_CANDIDATES" -eq 0 ]]; then
-  err "No skills found matching */*/SKILL.md"
+  err "No se encontraron skills que coincidan con */*/SKILL.md"
   rm -f "$SKILLS_TMP"
   exit 1
 fi
 
-info "Found ${TOTAL_CANDIDATES} candidate skills"
+info "Se encontraron ${TOTAL_CANDIDATES} skills candidatos"
 
 for t in $TOOLS; do
   rm -rf "${OUT_BASE}/${t}"
@@ -455,13 +455,13 @@ for t in $TOOLS; do
   if [[ "$t" == "aider" ]]; then
     AIDER_FILE="${OUT_BASE}/aider/CONVENTIONS.md"
     {
-      echo "# Claude Skills — Aider Conventions"
-      echo "> Auto-generated from claude-skills. Do not edit manually."
-      echo "> Generated: ${TODAY}"
+      echo "# Skills de Claude — Convenciones de Aider"
+      echo "> Generado automáticamente desde claude-skills. No edites manualmente."
+      echo "> Generado el: ${TODAY}"
       echo
     } > "$AIDER_FILE"
   fi
-  ok "Prepared output directory: ${OUT_BASE}/${t}"
+  ok "Directorio de salida preparado: ${OUT_BASE}/${t}"
 done
 
 init_count_vars
@@ -481,7 +481,7 @@ while IFS= read -r rel_path; do
     for t in $TOOLS; do
       inc_skipped "$t"
     done
-    warn "Skipping invalid frontmatter: ${rel_path}"
+    warn "Saltando frontmatter inválido: ${rel_path}"
     continue
   fi
 
@@ -566,7 +566,7 @@ while IFS= read -r rel_path; do
         copy_supporting_dirs "$src_dir" "$out_dir"
         ;;
       *)
-        err "Unhandled tool: ${t}"
+        err "Herramienta no manejada: ${t}"
         rm -f "$body_tmp" "$SKILLS_TMP"
         exit 1
         ;;
@@ -576,7 +576,7 @@ while IFS= read -r rel_path; do
   done
 
   rm -f "$body_tmp"
-  ok "Converted ${name} (${rel_path})"
+  ok "Convertido ${name} (${rel_path})"
 done < "$SKILLS_TMP"
 
 rm -f "$SKILLS_TMP"
@@ -586,10 +586,10 @@ for t in $TOOLS; do
 done
 
 echo
-info "Conversion summary"
+info "Resumen de conversión"
 for t in $TOOLS; do
-  echo "  ${t}: $(get_converted "$t") converted, $(get_skipped "$t") skipped"
+  echo "  ${t}: $(get_converted "$t") convertidos, $(get_skipped "$t") omitidos"
 done
 
 echo
-ok "Done"
+ok "Completado"

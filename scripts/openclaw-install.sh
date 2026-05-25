@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install claude-skills into OpenClaw's workspace skills directory
-# Usage: ./scripts/openclaw-install.sh [--dry-run]
+# Instalar claude-skills en el directorio de skills del espacio de trabajo de OpenClaw
+# Uso: ./scripts/openclaw-install.sh [--dry-run]
 
 set -euo pipefail
 
@@ -10,7 +10,7 @@ DRY_RUN=false
 
 [[ "${1:-}" == "--dry-run" ]] && DRY_RUN=true
 
-# Find all SKILL.md files and install each skill
+# Encontrar todos los archivos SKILL.md e instalar cada skill
 installed=0
 skipped=0
 
@@ -25,20 +25,20 @@ while IFS= read -r skill_md; do
   fi
 
   if $DRY_RUN; then
-    echo "  [dry-run] would install: $skill_name"
+    echo "  [simulación] instalaría: $skill_name"
   else
     mkdir -p "$SKILLS_DIR"
     ln -sf "$skill_dir" "$target"
-    echo "  ✅ installed: $skill_name"
+    echo "  ✅ instalado: $skill_name"
   fi
   installed=$((installed + 1))
 done < <(find "$REPO_DIR" -name "SKILL.md" -not -path "*/.git/*")
 
 if $DRY_RUN; then
   echo ""
-  echo "Dry run complete. Would install $installed skill(s). ($skipped already exist)"
+  echo "Simulación completa. Instalaría $installed skill(s). ($skipped ya existen)"
 else
   echo ""
-  echo "Done. Installed $installed skill(s). ($skipped already existed)"
-  echo "Restart OpenClaw (openclaw gateway restart) to pick up new skills."
+  echo "Hecho. Instalado(s) $installed skill(s). ($skipped ya existían)"
+  echo "Reinicia OpenClaw (openclaw gateway restart) para cargar los nuevos skills."
 fi

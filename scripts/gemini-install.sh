@@ -1,26 +1,26 @@
 #!/bin/bash
 #
-# Gemini CLI Installation Script for Claude Skills Library
+# Script de Instalación de Gemini CLI para la Biblioteca de Skills de Claude
 #
-# Sets up the workspace for Gemini CLI by generating symlinks and an index.
+# Configura el espacio de trabajo para Gemini CLI generando enlaces simbólicos y un índice.
 #
-# Usage:
+# Uso:
 #   ./scripts/gemini-install.sh [--dry-run]
 #
 
 set -e
 
-# Configuration
+# Configuración
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 GEMINI_SYNC_SCRIPT="$SCRIPT_DIR/sync-gemini-skills.py"
 
-# Colors for output
+# Colores para la salida
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+NC='\033[0m' # Sin color
 
-# Print colored output
+# Imprimir salida con color
 print_info() {
     echo -e "${BLUE}[INFO]${NC} $1"
 }
@@ -32,37 +32,37 @@ print_success() {
 # Banner
 echo ""
 echo "========================================"
-echo "  Claude Skills - Gemini CLI Setup"
+echo "  Skills de Claude - Configuración de Gemini CLI"
 echo "========================================"
 echo ""
 
-# Check for Python
+# Comprobar Python
 if ! command -v python3 &> /dev/null; then
-    echo "Error: python3 is required for this setup."
+    echo "Error: se requiere python3 para esta configuración."
     exit 1
 fi
 
-# Run the sync script
-print_info "Synchronizing skills for Gemini CLI..."
+# Ejecutar el script de sincronización
+print_info "Sincronizando skills para Gemini CLI..."
 python3 "$GEMINI_SYNC_SCRIPT" "$@"
 
-# Post-installation instructions
+# Instrucciones post-instalación
 echo ""
-print_success "Gemini CLI setup complete!"
+print_success "¡Configuración de Gemini CLI completada!"
 echo ""
-echo "How to use these skills in Gemini CLI:"
+echo "Cómo usar estos skills en Gemini CLI:"
 echo "--------------------------------------"
-echo "1. Activate any skill by name:"
+echo "1. Activa cualquier skill por nombre:"
 echo "   > activate_skill(name=\"senior-architect\")"
 echo ""
-echo "2. Activate an agent persona:"
+echo "2. Activa un persona de agente:"
 echo "   > activate_skill(name=\"cs-engineering-lead\")"
 echo ""
-echo "3. Run a custom command:"
+echo "3. Ejecuta un comando personalizado:"
 echo "   > activate_skill(name=\"tdd\")"
 echo ""
-echo "The skills are indexed in .gemini/skills/ for discovery."
-echo "Each skill folder contains its own SKILL.md instructions."
+echo "Los skills están indexados en .gemini/skills/ para su descubrimiento."
+echo "Cada carpeta de skill contiene sus propias instrucciones en SKILL.md."
 echo ""
-print_info "Read GEMINI.md in the root for more details."
+print_info "Lee GEMINI.md en la raíz para más detalles."
 echo ""

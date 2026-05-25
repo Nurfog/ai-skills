@@ -1,41 +1,41 @@
 @echo off
 REM
-REM Codex Installation Script for Claude Skills Library (Windows)
+REM Script de Instalación de Codex para la Biblioteca de Skills de Claude (Windows)
 REM
-REM Installs skills from this repository to your local Codex skills directory.
-REM Uses direct copy (no symlinks) for Windows compatibility.
+REM Instala skills de este repositorio en tu directorio local de skills de Codex.
+REM Utiliza copia directa (sin enlaces simbólicos) para compatibilidad con Windows.
 REM
-REM Usage:
-REM   scripts\codex-install.bat [--all | --skill <name>]
+REM Uso:
+REM   scripts\codex-install.bat [--all | --skill <nombre>]
 REM
-REM Options:
-REM   --all             Install all skills (default)
-REM   --skill <name>    Install a single skill by name
-REM   --list            List available skills
-REM   --help            Show this help message
+REM Opciones:
+REM   --all             Instalar todos los skills (por defecto)
+REM   --skill <nombre>  Instalar un único skill por nombre
+REM   --list            Listar skills disponibles
+REM   --help            Mostrar este mensaje de ayuda
 REM
 
 setlocal enabledelayedexpansion
 
-REM Configuration
+REM Configuración
 set "CODEX_SKILLS_DIR=%USERPROFILE%\.codex\skills"
 set "SCRIPT_DIR=%~dp0"
 set "REPO_ROOT=%SCRIPT_DIR%.."
 set "CODEX_SKILLS_SRC=%REPO_ROOT%\.codex\skills"
 set "CODEX_INDEX=%REPO_ROOT%\.codex\skills-index.json"
 
-REM Check for help
+REM Comprobar ayuda
 if "%1"=="--help" goto :show_help
 if "%1"=="-h" goto :show_help
 
-REM Check prerequisites
+REM Comprobar requisitos previos
 if not exist "%CODEX_SKILLS_SRC%" (
-    echo [ERROR] Codex skills directory not found: %CODEX_SKILLS_SRC%
-    echo [INFO] Run 'python scripts\sync-codex-skills.py' first to generate structure.
+    echo [ERROR] Directorio de skills de Codex no encontrado: %CODEX_SKILLS_SRC%
+    echo [INFO] Ejecuta 'python scripts\sync-codex-skills.py' primero para generar la estructura.
     exit /b 1
 )
 
-REM Parse arguments
+REM Analizar argumentos
 set "MODE=all"
 set "TARGET="
 
@@ -58,14 +58,14 @@ if "%1"=="--list" (
     shift
     goto :parse_args
 )
-echo [ERROR] Unknown option: %1
+echo [ERROR] Opción desconocida: %1
 goto :show_help
 
 :run_mode
 echo.
 echo ========================================
-echo   Claude Skills - Codex Installer
-echo   (Windows Version)
+echo   Skills de Claude - Instalador de Codex
+echo   (Versión Windows)
 echo ========================================
 echo.
 
@@ -75,7 +75,7 @@ if "%MODE%"=="all" goto :install_all
 goto :end
 
 :list_skills
-echo Available skills:
+echo Skills disponibles:
 echo.
 for /d %%i in ("%CODEX_SKILLS_SRC%\*") do (
     if exist "%%i\SKILL.md" (
@@ -86,7 +86,7 @@ goto :end
 
 :install_skill
 if "%TARGET%"=="" (
-    echo [ERROR] Skill name required
+    echo [ERROR] Nombre de skill requerido
     exit /b 1
 )
 
@@ -94,31 +94,31 @@ set "SKILL_SRC=%CODEX_SKILLS_SRC%\%TARGET%"
 set "SKILL_DEST=%CODEX_SKILLS_DIR%\%TARGET%"
 
 if not exist "%SKILL_SRC%" (
-    echo [ERROR] Skill not found: %TARGET%
+    echo [ERROR] Skill no encontrado: %TARGET%
     exit /b 1
 )
 
 if not exist "%SKILL_SRC%\SKILL.md" (
-    echo [ERROR] Invalid skill (no SKILL.md): %TARGET%
+    echo [ERROR] Skill inválido (sin SKILL.md): %TARGET%
     exit /b 1
 )
 
-echo [INFO] Installing skill: %TARGET%
+echo [INFO] Instalando skill: %TARGET%
 
-REM Create destination directory
+REM Crear directorio de destino
 if not exist "%CODEX_SKILLS_DIR%" mkdir "%CODEX_SKILLS_DIR%"
 
-REM Remove existing
+REM Eliminar existente
 if exist "%SKILL_DEST%" rmdir /s /q "%SKILL_DEST%"
 
-REM Copy skill
+REM Copiar skill
 xcopy /e /i /q "%SKILL_SRC%" "%SKILL_DEST%"
 
-echo [SUCCESS] Installed: %TARGET%
+echo [SUCCESS] Instalado: %TARGET%
 goto :end
 
 :install_all
-echo [INFO] Installing all skills to: %CODEX_SKILLS_DIR%
+echo [INFO] Instalando todos los skills en: %CODEX_SKILLS_DIR%
 echo.
 
 set "INSTALLED=0"
@@ -131,14 +131,14 @@ for /d %%i in ("%CODEX_SKILLS_SRC%\*") do (
         set "SKILL_NAME=%%~ni"
         set "SKILL_DEST=%CODEX_SKILLS_DIR%\%%~ni"
 
-        echo [INFO] Installing: %%~ni
+        echo [INFO] Instalando: %%~ni
 
         if exist "!SKILL_DEST!" rmdir /s /q "!SKILL_DEST!"
 
         xcopy /e /i /q "%%i" "!SKILL_DEST!" >nul
 
         if errorlevel 1 (
-            echo [ERROR] Failed to install: %%~ni
+            echo [ERROR] Error al instalar: %%~ni
             set /a FAILED+=1
         ) else (
             set /a INSTALLED+=1
@@ -147,25 +147,25 @@ for /d %%i in ("%CODEX_SKILLS_SRC%\*") do (
 )
 
 echo.
-echo [INFO] Installation complete: !INSTALLED! installed, !FAILED! failed
+echo [INFO] Instalación completada: !INSTALLED! instalados, !FAILED! fallidos
 echo.
-echo [SUCCESS] Skills installed to: %CODEX_SKILLS_DIR%
+echo [SUCCESS] Skills instalados en: %CODEX_SKILLS_DIR%
 goto :end
 
 :show_help
 echo.
-echo Codex Installation Script for Claude Skills Library (Windows)
+echo Script de Instalación de Codex para la Biblioteca de Skills de Claude (Windows)
 echo.
-echo Usage:
-echo   scripts\codex-install.bat [--all ^| --skill ^<name^>]
+echo Uso:
+echo   scripts\codex-install.bat [--all ^| --skill ^<nombre^>]
 echo.
-echo Options:
-echo   --all             Install all skills (default)
-echo   --skill ^<name^>    Install a single skill by name
-echo   --list            List available skills
-echo   --help            Show this help message
+echo Opciones:
+echo   --all             Instalar todos los skills (por defecto)
+echo   --skill ^<nombre^>  Instalar un único skill por nombre
+echo   --list            Listar skills disponibles
+echo   --help            Mostrar este mensaje de ayuda
 echo.
-echo Examples:
+echo Ejemplos:
 echo   scripts\codex-install.bat
 echo   scripts\codex-install.bat --skill content-creator
 echo   scripts\codex-install.bat --list

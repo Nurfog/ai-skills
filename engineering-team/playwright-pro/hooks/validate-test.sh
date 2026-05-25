@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Post-write hook: validates Playwright test files for common anti-patterns.
-# Runs silently — only outputs warnings if issues found.
-# Input: JSON on stdin with tool_input.file_path
+# Hook posterior a escritura: valida archivos de prueba de Playwright buscando antipatrones comunes.
+# Se ejecuta en silencio — solo muestra advertencias si se encuentran problemas.
+# Entrada: JSON en stdin con tool_input.file_path
 
 set -euo pipefail
 
-# Read the file path from stdin JSON
+# Leer la ruta del archivo desde el JSON en stdin
 INPUT=$(cat)
 FILE_PATH=$(echo "$INPUT" | python3 -c "
 import sys, json
@@ -16,43 +16,43 @@ except:
     print('')
 " 2>/dev/null || echo "")
 
-# Only check .spec.ts and .spec.js files
+# Solo revisar archivos .spec.ts y .spec.js
 if [[ ! "$FILE_PATH" =~ \.(spec|test)\.(ts|js|mjs)$ ]]; then
     exit 0
 fi
 
-# Check if file exists
+# Comprobar si el archivo existe
 if [[ ! -f "$FILE_PATH" ]]; then
     exit 0
 fi
 
 WARNINGS=""
 
-# Check for waitForTimeout
+# Comprobar waitForTimeout
 if grep -n 'waitForTimeout' "$FILE_PATH" >/dev/null 2>&1; then
     LINES=$(grep -n 'waitForTimeout' "$FILE_PATH" | head -3)
-    WARNINGS="${WARNINGS}\n⚠️  waitForTimeout() found — use web-first assertions instead:\n${LINES}\n"
+    WARNINGS="${WARNINGS}\n⚠️  waitForTimeout() encontrado — usa aserciones web-first en su lugar:\n${LINES}\n"
 fi
 
-# Check for non-web-first assertions
+# Comprobar aserciones que no son web-first
 if grep -n 'expect(await ' "$FILE_PATH" >/dev/null 2>&1; then
     LINES=$(grep -n 'expect(await ' "$FILE_PATH" | head -3)
-    WARNINGS="${WARNINGS}\n⚠️  Non-web-first assertion — use expect(locator) instead:\n${LINES}\n"
+    WARNINGS="${WARNINGS}\n⚠️  Aserción que no es web-first — usa expect(locator) en su lugar:\n${LINES}\n"
 fi
 
-# Check for hardcoded localhost URLs
+# Comprobar URLs localhost codificadas de forma rígida
 if grep -n "http://localhost\|https://localhost\|http://127.0.0.1" "$FILE_PATH" >/dev/null 2>&1; then
     LINES=$(grep -n "http://localhost\|https://localhost\|http://127.0.0.1" "$FILE_PATH" | head -3)
-    WARNINGS="${WARNINGS}\n⚠️  Hardcoded URL — use baseURL from config:\n${LINES}\n"
+    WARNINGS="${WARNINGS}\n⚠️  URL rígida — usa baseURL de la configuración:\n${LINES}\n"
 fi
 
-# Check for page.$() usage
+# Comprobar uso de page.$()
 if grep -n 'page\.\$(' "$FILE_PATH" >/dev/null 2>&1; then
     LINES=$(grep -n 'page\.\$(' "$FILE_PATH" | head -3)
-    WARNINGS="${WARNINGS}\n⚠️  page.\$() is deprecated — use page.locator() or getByRole():\n${LINES}\n"
+    WARNINGS="${WARNINGS}\n⚠️  page.\$() está obsoleto — usa page.locator() o getByRole():\n${LINES}\n"
 fi
 
-# Output warnings if any found
+# Mostrar advertencias si se encontraron
 if [[ -n "$WARNINGS" ]]; then
-    echo -e "\n🎭 Playwright Pro — Test Validation${WARNINGS}"
+    echo -e "\n🎭 Playwright Pro — Validación de Pruebas${WARNINGS}"
 fi

@@ -1,12 +1,12 @@
-# Claude Code Skills & Plugins — Agent Skills for Every Coding Tool
+# Claude Code Skills & Plugins — Agent Skills para Todas las Herramientas de Programación
 
-**313 production-ready Claude Code skills, plugins, and agent skills for 12 AI coding tools.**
+**313 skills de Claude Code, plugins y agent skills listos para producción para 12 herramientas de IA.**
 
-The most comprehensive open-source library of Claude Code skills and agent plugins — also works with OpenAI Codex, Gemini CLI, Cursor, and 7 more coding agents. Reusable expertise packages covering engineering, DevOps, marketing (incl. v2.7.3 AEO — Answer Engine Optimization for LLM citation), security (PreToolUse hooks), compliance, C-level advisory (incl. founder-mode CFO/CMO/CRO/CPO/COO/CHRO/CISO/GC/CDO/CAIO/CCO/VPE personas + 21 /cs:* slash commands), productivity (capture/email/reflect), and a complete research stack (litreview/grants/dossier/patent/syllabus/pulse/notebooklm + hybrid router).
+La biblioteca de código abierto más completa de skills y plugins de agente para Claude Code — también funciona con OpenAI Codex, Gemini CLI, Cursor y otras 7 herramientas. Paquetes de experiencia reutilizables que cubren ingeniería, DevOps, marketing (incluyendo v2.7.3 AEO — Optimización de Motores de Respuesta para citación de LLM), seguridad (hooks PreToolUse), cumplimiento normativo, asesoramiento de nivel C (incluyendo modo fundador CFO/CMO/CRO/CPO/COO/CHRO/CISO/GC/CDO/CAIO/CCO/VPE personas + 21 comandos slash /cs:*), productividad (captura/email/reflexión) y una pila de investigación completa (litreview/grants/dossier/patent/syllabus/pulse/notebooklm + enrutador híbrido).
 
-**Works with:** Claude Code · OpenAI Codex · Gemini CLI · OpenClaw · Hermes Agent[^hermes] · Cursor · Aider · Windsurf · Kilo Code · OpenCode · Augment · Antigravity
+**Funciona con:** Claude Code · OpenAI Codex · Gemini CLI · OpenClaw · Hermes Agent[^hermes] · Cursor · Aider · Windsurf · Kilo Code · OpenCode · Augment · Antigravity
 
-[^hermes]: Hermes Agent is **BYO-sync tier**: the repo ships a pre-generated `.hermes/skills/claude-skills/` tree (305 skills across 12 domains as of v2.7.3), but you run `python scripts/sync-hermes-skills.py` once locally to install into `~/.hermes/skills/`. Uses the same agentskills.io SKILL.md standard — no format conversion.
+[^hermes]: Hermes Agent está en la **categoría BYO-sync**: el repositorio incluye un árbol pre-generado `.hermes/skills/claude-skills/` (305 skills en 12 dominios a partir de la v2.7.3), pero debes ejecutar `python scripts/sync-hermes-skills.py` una vez localmente para instalar en `~/.hermes/skills/`. Utiliza el mismo estándar SKILL.md de agentskills.io — sin conversión de formato.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Skills](https://img.shields.io/badge/Skills-313-brightgreen?style=for-the-badge)](#skills-overview)
@@ -16,56 +16,56 @@ The most comprehensive open-source library of Claude Code skills and agent plugi
 [![Stars](https://img.shields.io/github/stars/alirezarezvani/claude-skills?style=for-the-badge)](https://github.com/alirezarezvani/claude-skills/stargazers)
 [![SkillCheck Validated](https://img.shields.io/badge/SkillCheck-Validated-4c1?style=for-the-badge)](https://getskillcheck.com)
 
-> **5,200+ GitHub stars** — the most comprehensive open-source Claude Code skills & agent plugins library.
+> **Más de 5,200 estrellas en GitHub** — la biblioteca de código abierto más completa de skills y plugins de agente para Claude Code.
 
 ---
 
-## What Are Claude Code Skills & Agent Plugins?
+## ¿Qué son los Claude Code Skills & Agent Plugins?
 
-Claude Code skills (also called agent skills or coding agent plugins) are modular instruction packages that give AI coding agents domain expertise they don't have out of the box. Each skill includes:
+Los skills de Claude Code (también llamados agent skills o plugins para agentes de programación) son paquetes modulares de instrucciones que brindan experiencia de dominio a los agentes de IA, la cual no poseen por defecto. Cada skill incluye:
 
-- **SKILL.md** — structured instructions, workflows, and decision frameworks
-- **Python tools** — ~402 CLI scripts (all stdlib-only, zero pip installs)
-- **Reference docs** — templates, checklists, and domain-specific knowledge
+- **SKILL.md** — instrucciones estructuradas, flujos de trabajo y marcos de toma de decisiones
+- **Herramientas en Python** — ~402 scripts CLI (solo biblioteca estándar, sin instalaciones de pip)
+- **Documentos de referencia** — plantillas, listas de verificación y conocimiento de dominio específico
 
-**One repo, eleven platforms.** Works natively as Claude Code plugins, Codex agent skills, Gemini CLI skills, and converts to 8 more tools via `scripts/convert.sh`. All ~402 Python tools run anywhere Python runs.
+**Un repositorio, once plataformas.** Funciona de forma nativa como plugins de Claude Code, agent skills de Codex, skills de Gemini CLI, y se convierte a 8 herramientas más a través de `scripts/convert.sh`. Todas las ~402 herramientas de Python se ejecutan dondequiera que Python funcione.
 
-### Skills vs Agents vs Personas
+### Skills vs Agentes vs Personas
 
-| | Skills | Agents | Personas |
+| | Skills | Agentes | Personas |
 |---|---|---|---|
-| **Purpose** | How to execute a task | What task to do | Who is thinking |
-| **Scope** | Single domain | Single domain | Cross-domain |
-| **Voice** | Neutral | Professional | Personality-driven |
-| **Example** | "Follow these steps for SEO" | "Run a security audit" | "Think like a startup CTO" |
+| **Propósito** | Cómo ejecutar una tarea | Qué tarea hacer | Quién está pensando |
+| **Alcance** | Un solo dominio | Un solo dominio | Multi-dominio |
+| **Voz** | Neutral | Profesional | Impulsada por la personalidad |
+| **Ejemplo** | "Sigue estos pasos para SEO" | "Ejecuta una auditoría de seguridad" | "Piensa como un CTO de startup" |
 
-All three work together. See [Orchestration](#orchestration) for how to combine them.
+Los tres funcionan en conjunto. Vea [Orquestación](#orquestación) para saber cómo combinarlos.
 
 ---
 
-## Quick Install
+## Instalación Rápida
 
-### Gemini CLI (New)
+### Gemini CLI (Nuevo)
 
 ```bash
-# Clone the repository
+# Clona el repositorio
 git clone https://github.com/alirezarezvani/claude-skills.git
 cd claude-skills
 
-# Run the setup script
+# Ejecuta el script de configuración
 ./scripts/gemini-install.sh
 
-# Start using skills
+# Empieza a usar los skills
 > activate_skill(name="senior-architect")
 ```
 
-### Claude Code (Recommended)
+### Claude Code (Recomendado)
 
 ```bash
-# Add the marketplace
+# Añade el marketplace
 /plugin marketplace add alirezarezvani/claude-skills
 
-# Install by domain
+# Instala por dominio
 /plugin install engineering-skills@claude-code-skills          # 24 core engineering
 /plugin install engineering-advanced-skills@claude-code-skills  # 25 POWERFUL-tier
 /plugin install product-skills@claude-code-skills               # 12 product skills
@@ -76,7 +76,7 @@ cd claude-skills
 /plugin install business-growth-skills@claude-code-skills       # 4 business & growth
 /plugin install finance-skills@claude-code-skills               # 2 finance (analyst + SaaS metrics)
 
-# Or install individual skills
+# O instala skills individuales
 /plugin install skill-security-auditor@claude-code-skills       # Security scanner
 /plugin install playwright-pro@claude-code-skills                  # Playwright testing toolkit
 /plugin install self-improving-agent@claude-code-skills         # Auto-memory curation
@@ -87,7 +87,7 @@ cd claude-skills
 
 ```bash
 npx agent-skills-cli add alirezarezvani/claude-skills --agent codex
-# Or: git clone + ./scripts/codex-install.sh
+# O: git clone + ./scripts/codex-install.sh
 ```
 
 ### OpenClaw
@@ -96,20 +96,20 @@ npx agent-skills-cli add alirezarezvani/claude-skills --agent codex
 bash <(curl -s https://raw.githubusercontent.com/alirezarezvani/claude-skills/main/scripts/openclaw-install.sh)
 ```
 
-### Manual Installation
+### Instalación Manual
 
 ```bash
 git clone https://github.com/alirezarezvani/claude-skills.git
-# Copy any skill folder to ~/.claude/skills/ (Claude Code) or ~/.codex/skills/ (Codex)
+# Copia cualquier carpeta de skill a ~/.claude/skills/ (Claude Code) o ~/.codex/skills/ (Codex)
 ```
 
 ---
 
-## Multi-Tool Support (New)
+## Soporte Multi-Herramienta (Nuevo)
 
-**Convert all 156 skills to 7 AI coding tools** with a single script:
+**Convierte todos los 156 skills para 7 herramientas de programación IA** con un solo script:
 
-| Tool | Format | Install |
+| Herramienta | Formato | Instalación |
 |------|--------|---------|
 | **Cursor** | `.mdc` rules | `./scripts/install.sh --tool cursor --target .` |
 | **Aider** | `CONVENTIONS.md` | `./scripts/install.sh --tool aider --target .` |
@@ -120,205 +120,205 @@ git clone https://github.com/alirezarezvani/claude-skills.git
 | **Antigravity** | `~/.gemini/antigravity/skills/` | `./scripts/install.sh --tool antigravity` |
 | **Hermes Agent** | `~/.hermes/skills/` | `python scripts/sync-hermes-skills.py --verbose` |
 
-**How it works:**
+**Cómo funciona:**
 
 ```bash
-# 1. Convert all skills to all tools (takes ~15 seconds)
+# 1. Convierte todos los skills a todas las herramientas (toma ~15 segundos)
 ./scripts/convert.sh --tool all
 
-# 2. Install into your project (with confirmation)
-./scripts/install.sh --tool cursor --target /path/to/project
+# 2. Instala en tu proyecto (con confirmación)
+./scripts/install.sh --tool cursor --target /ruta/al/proyecto
 
-# Or use --force to skip confirmation:
+# O usa --force para omitir confirmación:
 ./scripts/install.sh --tool aider --target . --force
 
-# 3. Verify
-find .cursor/rules -name "*.mdc" | wc -l  # Should show 156
+# 3. Verifica
+find .cursor/rules -name "*.mdc" | wc -l  # Debería mostrar 156
 ```
 
-**Each tool gets:**
-- ✅ All 156 skills converted to native format
-- ✅ Per-tool README with install/verify/update steps
-- ✅ Support for scripts, references, templates where applicable
-- ✅ Zero manual conversion work
+**Cada herramienta obtiene:**
+- ✅ Todos los 156 skills convertidos al formato nativo
+- ✅ README por herramienta con pasos de instalación/verificación/actualización
+- ✅ Soporte para scripts, referencias, plantillas donde aplique
+- ✅ Cero trabajo manual de conversión
 
-Run `./scripts/convert.sh --tool all` to generate tool-specific outputs locally.
+Ejecuta `./scripts/convert.sh --tool all` para generar salidas específicas de la herramienta localmente.
 
 ---
 
-## Skills Overview
+## Descripción General de Skills
 
-**313 skills across 12 domains:**
+**313 skills en 12 dominios:**
 
-| Domain | Skills | Highlights | Details |
+| Dominio | Skills | Destacados | Detalles |
 |--------|--------|------------|---------|
-| **🔧 Engineering — Core** | 32 | Architecture, frontend, backend, fullstack, QA, DevOps, SecOps, AI/ML, data, Playwright, self-improving agent, security suite (6), a11y audit | [engineering-team/](engineering-team/) |
-| **🎭 Playwright Pro** | 9+3 | Test generation, flaky fix, Cypress/Selenium migration, TestRail, BrowserStack, 55 templates | [engineering-team/playwright-pro](engineering-team/playwright-pro/) |
-| **🧠 Self-Improving Agent** | 5+2 | Auto-memory curation, pattern promotion, skill extraction, memory health | [engineering-team/self-improving-agent](engineering-team/self-improving-agent/) |
-| **⚡ Engineering — POWERFUL** | 45 | Agent designer, RAG architect, database designer, CI/CD builder, security auditor, MCP builder, AgentHub, Helm charts, Terraform, self-eval, llm-wiki, tc-tracker, **reliability portfolio** (feature-flags-architect, kubernetes-operator, chaos-engineering, slo-architect), ship-gate, **security-guidance** (✨v2.7.3 — PreToolUse hook catching 12 anti-patterns), **Matt Pocock skills** (write-a-skill, caveman, grill-me, handoff, grill-with-docs) | [engineering/](engineering/) |
-| **🎯 Product** | 13 | Product manager, agile PO, strategist, UX researcher, UI design, landing pages, SaaS scaffolder, analytics, experiment designer, discovery, roadmap communicator, code-to-prd, apple-hig-expert | [product-team/](product-team/) |
-| **📣 Marketing** | 45 | 8 pods: Content (8), SEO + AEO (6 incl. ✨v2.7.3 `aeo` — E-E-A-T audit, citation tracking across 5 LLMs), CRO (6), Channels (6), Growth (4), Intelligence (4), Sales (2) + context foundation + orchestration router. 58 Python tools. | [marketing-skill/](marketing-skill/) |
-| **🚀 Productivity** ✨v2.7.0 | 4 | `capture` (brain-dump-to-action), `email` pair (inbox-setup + inbox-triage with 7-file KB contract), `reflect` (light-prompt journal). Path-B from megaprompts 05-08. | [productivity/](productivity/) |
-| **🎨 Marketing (top-level)** ✨v2.7.0 | 1 | `landing` — single-file HTML landing-page generator (4 design styles, GSAP patterns, brand palette validator). Path-B from megaprompt 04. | [marketing/](marketing/) |
-| **🔬 Research** ✨v2.7.0 | 8 | `research` orchestrator (hybrid router + fallback, megaprompt 13) + 7 specialists: `pulse` (recency), `litreview` (academic), `grants` (NIH), `dossier` (entity), `patent` (prior-art), `syllabus` (course reading), `notebooklm` (browser-automation). | [research/](research/) |
-| **📋 Project Management** | 9 | Senior PM, scrum master, Jira, Confluence, Atlassian admin, templates + bundled Atlassian Remote MCP | [project-management/](project-management/) |
-| **🏥 Regulatory & QM** | 14 | ISO 13485, MDR 2017/745, FDA, ISO 27001, GDPR, SOC 2, CAPA, risk management | [ra-qm-team/](ra-qm-team/) |
-| **💼 C-Level Advisory** | 28 | Full C-suite (10 roles) + orchestration + board meetings + culture & collaboration | [c-level-advisor/](c-level-advisor/) |
-| **📈 Business & Growth** | 5 | Customer success, sales engineer, revenue ops, contracts & proposals, BizDev toolkit | [business-growth/](business-growth/) |
-| **💰 Finance** | 3 | Financial analyst (DCF, budgeting, forecasting), SaaS metrics coach, business investment advisor | [finance/](finance/) |
+| **🔧 Ingeniería — Core** | 32 | Arquitectura, frontend, backend, fullstack, QA, DevOps, SecOps, AI/ML, datos, Playwright, self-improving agent, suite de seguridad (6), auditoría a11y | [engineering-team/](engineering-team/) |
+| **🎭 Playwright Pro** | 9+3 | Generación de pruebas, arreglos de flaky tests, migración Cypress/Selenium, TestRail, BrowserStack, 55 plantillas | [engineering-team/playwright-pro](engineering-team/playwright-pro/) |
+| **🧠 Self-Improving Agent** | 5+2 | Curación automática de memoria, promoción de patrones, extracción de skills, salud de memoria | [engineering-team/self-improving-agent](engineering-team/self-improving-agent/) |
+| **⚡ Ingeniería — POWERFUL** | 45 | Agent designer, RAG architect, diseñador de bases de datos, constructor CI/CD, auditor de seguridad, constructor MCP, AgentHub, Helm charts, Terraform, self-eval, llm-wiki, tc-tracker, **portafolio de fiabilidad** (feature-flags-architect, kubernetes-operator, chaos-engineering, slo-architect), ship-gate, **orientación-seguridad** (✨v2.7.3 — hook PreToolUse capturando 12 anti-patrones), **skills de Matt Pocock** (write-a-skill, caveman, grill-me, handoff, grill-with-docs) | [engineering/](engineering/) |
+| **🎯 Producto** | 13 | Product manager, agile PO, estratega, UX researcher, diseño UI, landing pages, SaaS scaffolder, analíticas, diseñador de experimentos, descubrimiento, comunicador de roadmap, code-to-prd, apple-hig-expert | [product-team/](product-team/) |
+| **📣 Marketing** | 45 | 8 pods: Contenido (8), SEO + AEO (6 incl. ✨v2.7.3 `aeo` — auditoría E-E-A-T, rastreo de citas en 5 LLMs), CRO (6), Canales (6), Growth (4), Inteligencia (4), Ventas (2) + foundation de contexto + enrutador de orquestación. 58 herramientas Python. | [marketing-skill/](marketing-skill/) |
+| **🚀 Productividad** ✨v2.7.0 | 4 | `capture` (brain-dump-a-acción), par `email` (configuración-bandeja + triaje-bandeja con KB de 7 archivos), `reflect` (journal de prompt ligero). Ruta-B desde megaprompts 05-08. | [productivity/](productivity/) |
+| **🎨 Marketing (nivel superior)** ✨v2.7.0 | 1 | `landing` — generador de landing page HTML de un solo archivo (4 estilos de diseño, patrones GSAP, validador de paleta de marca). Ruta-B desde megaprompt 04. | [marketing/](marketing/) |
+| **🔬 Investigación** ✨v2.7.0 | 8 | Orquestador `research` (enrutador híbrido + fallback, megaprompt 13) + 7 especialistas: `pulse` (reciente), `litreview` (académico), `grants` (NIH), `dossier` (entidad), `patent` (estado de la técnica), `syllabus` (lectura de curso), `notebooklm` (automatización de navegador). | [research/](research/) |
+| **📋 Gestión de Proyectos** | 9 | Senior PM, scrum master, Jira, Confluence, admin Atlassian, plantillas + MCP Remoto de Atlassian agrupado | [project-management/](project-management/) |
+| **🏥 Normativa y Calidad (RA/QM)** | 14 | ISO 13485, MDR 2017/745, FDA, ISO 27001, GDPR, SOC 2, CAPA, gestión de riesgos | [ra-qm-team/](ra-qm-team/) |
+| **💼 Asesoramiento de Nivel C** | 28 | C-suite completo (10 roles) + orquestación + reuniones de junta + cultura y colaboración | [c-level-advisor/](c-level-advisor/) |
+| **📈 Negocios y Crecimiento** | 5 | Éxito del cliente, ingeniero de ventas, revenue ops, contratos y propuestas, toolkit BizDev | [business-growth/](business-growth/) |
+| **💰 Finanzas** | 3 | Analista financiero (DCF, presupuesto, previsión), coach de métricas SaaS, asesor de inversión empresarial | [finance/](finance/) |
 
 ---
 
 ## Personas
 
-Pre-configured agent identities with curated skill loadouts, workflows, and distinct communication styles. Personas go beyond "use these skills" — they define how an agent thinks, prioritizes, and communicates.
+Identidades de agente preconfiguradas con equipamientos de skills curados, flujos de trabajo y estilos de comunicación distintos. Las personas van más allá de "usa estos skills" — definen cómo piensa, prioriza y se comunica un agente.
 
-| Persona | Domain | Best For |
+| Persona | Dominio | Ideal Para |
 |---------|--------|----------|
-| [**Startup CTO**](agents/personas/startup-cto.md) | Engineering + Strategy | Architecture decisions, tech stack selection, team building, technical due diligence |
-| [**Growth Marketer**](agents/personas/growth-marketer.md) | Marketing + Growth | Content-led growth, launch strategy, channel optimization, bootstrapped marketing |
-| [**Solo Founder**](agents/personas/solo-founder.md) | Cross-domain | One-person startups, side projects, MVP building, wearing all hats |
+| [**Startup CTO**](agents/personas/startup-cto.md) | Ingeniería + Estrategia | Decisiones de arquitectura, selección de stack técnico, construcción de equipo, debida diligencia técnica |
+| [**Growth Marketer**](agents/personas/growth-marketer.md) | Marketing + Growth | Crecimiento impulsado por contenido, estrategia de lanzamiento, optimización de canales, marketing bootstrapped |
+| [**Solo Founder**](agents/personas/solo-founder.md) | Multi-dominio | Startups de una persona, proyectos paralelos, construcción de MVP, llevar todos los sombreros |
 
-**Usage:**
+**Uso:**
 ```bash
 # Claude Code
 cp agents/personas/startup-cto.md ~/.claude/agents/
 
-# Any tool
-./scripts/convert.sh --tool cursor  # Converts personas too
+# Cualquier herramienta
+./scripts/convert.sh --tool cursor  # Convierte personas también
 ```
 
-See [agents/personas/](agents/personas/) for details. Create your own with [TEMPLATE.md](agents/personas/TEMPLATE.md).
+Ve [agents/personas/](agents/personas/) para más detalles. Crea la tuya con [TEMPLATE.md](agents/personas/TEMPLATE.md).
 
 ---
 
-## Orchestration
+## Orquestación
 
-A lightweight protocol for coordinating personas, skills, and agents on work that crosses domain boundaries. No framework required.
+Un protocolo ligero para coordinar personas, skills y agentes en el trabajo que cruza los límites del dominio. No requiere framework.
 
-**Four patterns:**
+**Cuatro patrones:**
 
-| Pattern | What | When |
+| Patrón | Qué es | Cuándo usarlo |
 |---------|------|------|
-| **Solo Sprint** | Switch personas across project phases | Side projects, MVPs, solo founders |
-| **Domain Deep-Dive** | One persona + multiple stacked skills | Architecture reviews, compliance audits |
-| **Multi-Agent Handoff** | Personas review each other's output | High-stakes decisions, launch readiness |
-| **Skill Chain** | Sequential skills, no persona needed | Content pipelines, repeatable checklists |
+| **Sprint en Solitario** | Cambiar personas a través de fases de proyecto | Proyectos paralelos, MVPs, fundadores solitarios |
+| **Inmersión de Dominio** | Una persona + múltiples skills apilados | Revisiones de arquitectura, auditorías de cumplimiento |
+| **Traspaso Multi-Agente** | Personas revisan el output de las demás | Decisiones de alto riesgo, preparación para lanzamiento |
+| **Cadena de Skills** | Skills secuenciales, no se necesita persona | Pipelines de contenido, listas de control repetibles |
 
-**Example: 6-week product launch**
+**Ejemplo: lanzamiento de producto de 6 semanas**
 ```
-Week 1-2: startup-cto + aws-solution-architect + senior-frontend → Build
-Week 3-4: growth-marketer + launch-strategy + copywriting + seo-audit → Prepare
-Week 5-6: solo-founder + email-sequence + analytics-tracking → Ship and iterate
+Semana 1-2: startup-cto + aws-solution-architect + senior-frontend → Construir
+Semana 3-4: growth-marketer + launch-strategy + copywriting + seo-audit → Preparar
+Semana 5-6: solo-founder + email-sequence + analytics-tracking → Lanzar e iterar
 ```
 
-See [orchestration/ORCHESTRATION.md](orchestration/ORCHESTRATION.md) for the full protocol and examples.
+Vea [orchestration/ORCHESTRATION.md](orchestration/ORCHESTRATION.md) para el protocolo completo y ejemplos.
 
 ---
 
-## POWERFUL Tier
+## Nivel POWERFUL
 
-25 advanced skills with deep, production-grade capabilities:
+25 skills avanzados con capacidades profundas a nivel de producción:
 
-| Skill | What It Does |
+| Skill | Qué Hace |
 |-------|-------------|
-| **agent-designer** | Multi-agent orchestration, tool schemas, performance evaluation |
-| **agent-workflow-designer** | Sequential, parallel, router, orchestrator, and evaluator patterns |
-| **rag-architect** | RAG pipeline builder, chunking optimizer, retrieval evaluator |
-| **database-designer** | Schema analyzer, ERD generation, index optimizer, migration generator |
-| **database-schema-designer** | Requirements → migrations, types, seed data, RLS policies |
-| **migration-architect** | Migration planner, compatibility checker, rollback generator |
-| **skill-security-auditor** | 🔒 Security gate — scan skills for malicious code before installation |
-| **ci-cd-pipeline-builder** | Analyze stack → generate GitHub Actions / GitLab CI configs |
-| **mcp-server-builder** | Build MCP servers from OpenAPI specs |
-| **pr-review-expert** | Blast radius analysis, security scan, coverage delta |
-| **api-design-reviewer** | REST API linter, breaking change detector, design scorecard |
-| **api-test-suite-builder** | Scan API routes → generate complete test suites |
-| **dependency-auditor** | Multi-language scanner, license compliance, upgrade planner |
-| **release-manager** | Changelog generator, semantic version bumper, readiness checker |
-| **observability-designer** | SLO designer, alert optimizer, dashboard generator |
-| **performance-profiler** | Node/Python/Go profiling, bundle analysis, load testing |
-| **monorepo-navigator** | Turborepo/Nx/pnpm workspace management & impact analysis |
-| **changelog-generator** | Conventional commits → structured changelogs |
-| **codebase-onboarding** | Auto-generate onboarding docs from codebase analysis |
-| **runbook-generator** | Codebase → operational runbooks with commands |
-| **git-worktree-manager** | Parallel dev with port isolation, env sync |
-| **env-secrets-manager** | .env management, leak detection, rotation workflows |
-| **incident-commander** | Incident response playbook, severity classifier, PIR generator |
-| **tech-debt-tracker** | Codebase debt scanner, prioritizer, trend dashboard |
-| **interview-system-designer** | Interview loop designer, question bank, calibrator |
+| **agent-designer** | Orquestación multi-agente, esquemas de herramientas, evaluación de desempeño |
+| **agent-workflow-designer** | Patrones secuenciales, paralelos, enrutadores, orquestadores y evaluadores |
+| **rag-architect** | Constructor de pipeline RAG, optimizador de fragmentación, evaluador de recuperación |
+| **database-designer** | Analizador de esquemas, generación ERD, optimizador de índices, generador de migraciones |
+| **database-schema-designer** | Requisitos → migraciones, tipos, datos de semilla, políticas RLS |
+| **migration-architect** | Planificador de migraciones, comprobador de compatibilidad, generador de rollbacks |
+| **skill-security-auditor** | 🔒 Puerta de seguridad — escanea skills en busca de código malicioso antes de instalación |
+| **ci-cd-pipeline-builder** | Analiza stack → genera configuraciones de GitHub Actions / GitLab CI |
+| **mcp-server-builder** | Construye servidores MCP desde especificaciones OpenAPI |
+| **pr-review-expert** | Análisis de radio de explosión, escaneo de seguridad, delta de cobertura |
+| **api-design-reviewer** | Linter REST API, detector de cambios de ruptura, scorecard de diseño |
+| **api-test-suite-builder** | Escanea rutas API → genera suites completas de prueba |
+| **dependency-auditor** | Escáner multi-lenguaje, cumplimiento de licencias, planificador de actualizaciones |
+| **release-manager** | Generador de changelog, actualizador de versión semántica, comprobador de preparación |
+| **observability-designer** | Diseñador SLO, optimizador de alertas, generador de paneles |
+| **performance-profiler** | Profiling de Node/Python/Go, análisis de bundles, pruebas de carga |
+| **monorepo-navigator** | Gestión de workspaces Turborepo/Nx/pnpm y análisis de impacto |
+| **changelog-generator** | Commits convencionales → changelogs estructurados |
+| **codebase-onboarding** | Auto-genera documentos de onboarding desde análisis del código fuente |
+| **runbook-generator** | Código fuente → runbooks operacionales con comandos |
+| **git-worktree-manager** | Desarrollo paralelo con aislamiento de puerto, sincronización de entorno |
+| **env-secrets-manager** | Gestión de .env, detección de fugas, flujos de rotación |
+| **incident-commander** | Playbook de respuesta a incidentes, clasificador de severidad, generador PIR |
+| **tech-debt-tracker** | Escáner de deuda de código, priorizador, panel de tendencias |
+| **interview-system-designer** | Diseñador de ciclo de entrevistas, banco de preguntas, calibrador |
 
 ---
 
-## 🔒 Skill Security Auditor
+## 🔒 Auditor de Seguridad de Skills (Skill Security Auditor)
 
-New in v2.0.0 — audit any skill for security risks before installation:
+Nuevo en v2.0.0 — audita cualquier skill en busca de riesgos de seguridad antes de la instalación:
 
 ```bash
-python3 engineering/skill-security-auditor/scripts/skill_security_auditor.py /path/to/skill/
+python3 engineering/skill-security-auditor/scripts/skill_security_auditor.py /ruta/al/skill/
 ```
 
-Scans for: command injection, code execution, data exfiltration, prompt injection, dependency supply chain risks, privilege escalation. Returns **PASS / WARN / FAIL** with remediation guidance.
+Escanea buscando: inyección de comandos, ejecución de código, exfiltración de datos, inyección de prompts, riesgos de la cadena de suministro de dependencias, escalada de privilegios. Devuelve **PASS / WARN / FAIL** con orientación de mitigación.
 
-**Zero dependencies.** Works anywhere Python runs.
+**Cero dependencias.** Funciona dondequiera que funcione Python.
 
 ---
 
-## Recently Enhanced Skills
+## Skills Mejorados Recientemente
 
-Production-quality upgrades added for:
+Actualizaciones con calidad de producción añadidas para:
 
-- `engineering/git-worktree-manager` — worktree lifecycle + cleanup automation scripts
-- `engineering/mcp-server-builder` — OpenAPI -> MCP scaffold + manifest validator
-- `engineering/changelog-generator` — release note generator + conventional commit linter
-- `engineering/ci-cd-pipeline-builder` — stack detector + pipeline generator
-- `marketing-skill/prompt-engineer-toolkit` — prompt A/B tester + prompt version/diff manager
+- `engineering/git-worktree-manager` — ciclo de vida de worktree + scripts de automatización de limpieza
+- `engineering/mcp-server-builder` — OpenAPI -> scaffold MCP + validador de manifiesto
+- `engineering/changelog-generator` — generador de notas de lanzamiento + linter de commits convencionales
+- `engineering/ci-cd-pipeline-builder` — detector de stack + generador de pipelines
+- `marketing-skill/prompt-engineer-toolkit` — probador A/B de prompts + administrador de versiones/diferencias de prompts
 
-Each now ships with `scripts/`, extracted `references/`, and a usage-focused `README.md`.
-
----
-
-## Usage Examples
-
-### Architecture Review
-```
-Using the senior-architect skill, review our microservices architecture
-and identify the top 3 scalability risks.
-```
-
-### Content Creation
-```
-Using the content-creator skill, write a blog post about AI-augmented
-development. Optimize for SEO targeting "Claude Code tutorial".
-```
-
-### Compliance Audit
-```
-Using the mdr-745-specialist skill, review our technical documentation
-for MDR Annex II compliance gaps.
-```
+Cada uno ahora incluye `scripts/`, `references/` extraídas y un `README.md` centrado en su uso.
 
 ---
 
-## Python Analysis Tools
+## Ejemplos de Uso
 
-~402 CLI tools ship with the skills (all verified, stdlib-only):
+### Revisión de Arquitectura
+```
+Usando el skill senior-architect, revisa nuestra arquitectura de microservicios
+e identifica los 3 principales riesgos de escalabilidad.
+```
+
+### Creación de Contenido
+```
+Usando el skill content-creator, escribe un artículo de blog sobre desarrollo
+aumentado por IA. Optimiza para SEO apuntando al "tutorial de Claude Code".
+```
+
+### Auditoría de Cumplimiento
+```
+Usando el skill mdr-745-specialist, revisa nuestra documentación técnica
+para encontrar brechas de cumplimiento del Anexo II del MDR.
+```
+
+---
+
+## Herramientas de Análisis en Python
+
+~402 herramientas CLI incluidas con los skills (todas verificadas, solo stdlib):
 
 ```bash
-# SaaS health check
+# Chequeo de salud SaaS
 python3 finance/saas-metrics-coach/scripts/metrics_calculator.py --mrr 80000 --customers 200 --churned 3 --json
 
-# Brand voice analysis
+# Análisis de voz de marca
 python3 marketing-skill/content-production/scripts/brand_voice_analyzer.py article.txt
 
-# Tech debt scoring
-python3 c-level-advisor/cto-advisor/scripts/tech_debt_analyzer.py /path/to/codebase
+# Puntuación de deuda técnica
+python3 c-level-advisor/cto-advisor/scripts/tech_debt_analyzer.py /ruta/al/codigo/fuente
 
-# RICE prioritization
+# Priorización RICE
 python3 product-team/product-manager-toolkit/scripts/rice_prioritizer.py features.csv
 
-# Security audit
-python3 engineering/skill-security-auditor/scripts/skill_security_auditor.py /path/to/skill/
+# Auditoría de seguridad
+python3 engineering/skill-security-auditor/scripts/skill_security_auditor.py /ruta/al/skill/
 
 # Landing page (TSX + Tailwind)
 python3 product-team/landing-page-generator/scripts/landing_page_scaffolder.py config.json --format tsx
@@ -326,58 +326,58 @@ python3 product-team/landing-page-generator/scripts/landing_page_scaffolder.py c
 
 ---
 
-## Related Projects
+## Proyectos Relacionados
 
-| Project | Description |
+| Proyecto | Descripción |
 |---------|-------------|
-| [**Claude Code Skills & Agents Factory**](https://github.com/alirezarezvani/claude-code-skills-agents-factory) | Methodology for building skills at scale |
-| [**Claude Code Tresor**](https://github.com/alirezarezvani/claude-code-tresor) | Productivity toolkit with 60+ prompt templates |
-| [**Product Manager Skills**](https://github.com/Digidai/product-manager-skills) | Senior PM agent with 6 knowledge domains, 12 templates, 30+ frameworks — discovery, strategy, delivery, SaaS metrics, career coaching, AI product craft |
-| [**toprank**](https://github.com/nowork-studio/toprank) | 9 SEO and Google Ads skills for Claude Code — connects Google Search Console, PageSpeed Insights, and Google Ads API; ships meta tag, schema markup, and keyword bid fixes to source or CMS. MIT, 107 stars |
+| [**Claude Code Skills & Agents Factory**](https://github.com/alirezarezvani/claude-code-skills-agents-factory) | Metodología para construir skills a escala |
+| [**Claude Code Tresor**](https://github.com/alirezarezvani/claude-code-tresor) | Toolkit de productividad con más de 60 plantillas de prompts |
+| [**Product Manager Skills**](https://github.com/Digidai/product-manager-skills) | Agente de Senior PM con 6 dominios de conocimiento, 12 plantillas, 30+ frameworks — descubrimiento, estrategia, entrega, métricas SaaS, coaching de carrera, artesanía de productos de IA |
+| [**toprank**](https://github.com/nowork-studio/toprank) | 9 skills de SEO y Google Ads para Claude Code — conecta Google Search Console, PageSpeed Insights y la API de Google Ads; envía arreglos de meta tags, schema markup y pujas de palabras clave a la fuente o al CMS. MIT, 107 estrellas |
 
 ---
 
-## FAQ
+## Preguntas Frecuentes (FAQ)
 
-**How do I install Claude Code plugins?**
-Add the marketplace with `/plugin marketplace add alirezarezvani/claude-skills`, then install any skill bundle with `/plugin install <name>@claude-code-skills`.
+**¿Cómo instalo los plugins de Claude Code?**
+Añade el marketplace con `/plugin marketplace add alirezarezvani/claude-skills`, luego instala cualquier paquete de skills con `/plugin install <nombre>@claude-code-skills`.
 
-**Do these skills work with OpenAI Codex / Cursor / Windsurf / Aider?**
-Yes. Skills work natively with 12 tools: Claude Code, OpenAI Codex, Gemini CLI, OpenClaw, Hermes Agent, Cursor, Aider, Windsurf, Kilo Code, OpenCode, Augment, and Antigravity. Hermes Agent uses the same agentskills.io SKILL.md standard — run `python scripts/sync-hermes-skills.py` to install. For other tools run `./scripts/convert.sh --tool all` then `./scripts/install.sh --tool <name>`. See [Multi-Tool Integrations](https://alirezarezvani.github.io/claude-skills/integrations/) for details.
+**¿Funcionan estos skills con OpenAI Codex / Cursor / Windsurf / Aider?**
+Sí. Los skills funcionan de forma nativa con 12 herramientas: Claude Code, OpenAI Codex, Gemini CLI, OpenClaw, Hermes Agent, Cursor, Aider, Windsurf, Kilo Code, OpenCode, Augment y Antigravity. Hermes Agent utiliza el mismo estándar SKILL.md de agentskills.io — ejecuta `python scripts/sync-hermes-skills.py` para instalarlo. Para otras herramientas ejecuta `./scripts/convert.sh --tool all` y luego `./scripts/install.sh --tool <nombre>`. Ve [Integraciones Multi-Herramienta](https://alirezarezvani.github.io/claude-skills/integrations/) para más detalles.
 
-**Will updating break my installation?**
-No. We follow semantic versioning and maintain backward compatibility within patch releases. Existing script arguments, plugin source paths, and SKILL.md structures are never changed in patch versions. See the [CHANGELOG](CHANGELOG.md) for details on each release.
+**¿La actualización romperá mi instalación?**
+No. Seguimos el control de versiones semántico y mantenemos la compatibilidad con versiones anteriores en los lanzamientos de parches. Los argumentos existentes de los scripts, rutas a fuentes de plugins y la estructura de los SKILL.md nunca se cambian en las versiones parche. Consulta el [CHANGELOG](CHANGELOG.md) para más detalles sobre cada versión.
 
-**Are the Python tools dependency-free?**
-Yes. All ~402 Python CLI tools use the standard library only — zero pip installs required. Every script is verified to run with `--help`.
+**¿Las herramientas de Python no tienen dependencias?**
+Sí. Todas las ~402 herramientas CLI de Python usan solo la biblioteca estándar — no se requiere instalación de pip. Cada script está verificado para ejecutarse con `--help`.
 
-**How do I create my own Claude Code skill?**
-Each skill is a folder with a `SKILL.md` (frontmatter + instructions), optional `scripts/`, `references/`, and `assets/`. See the [Skills & Agents Factory](https://github.com/alirezarezvani/claude-code-skills-agents-factory) for a step-by-step guide.
-
----
-
-## Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-**Quick ideas:**
-- Add new skills in underserved domains
-- Improve existing Python tools
-- Add test coverage for scripts
-- Translate skills for non-English markets
+**¿Cómo creo mi propio skill para Claude Code?**
+Cada skill es una carpeta con un `SKILL.md` (frontmatter + instrucciones), y carpetas opcionales de `scripts/`, `references/` y `assets/`. Consulta la [Fábrica de Skills y Agentes](https://github.com/alirezarezvani/claude-code-skills-agents-factory) para obtener una guía paso a paso.
 
 ---
 
-## License
+## Contribuir
 
-MIT — see [LICENSE](LICENSE) for details.
+¡Aceptamos contribuciones! Lee [CONTRIBUTING.md](CONTRIBUTING.md) para ver las pautas.
+
+**Ideas rápidas:**
+- Añadir nuevos skills en dominios sub-representados
+- Mejorar herramientas en Python existentes
+- Añadir cobertura de pruebas para scripts
+- Traducir skills para mercados de habla no inglesa
 
 ---
 
-## Star History
+## Licencia
+
+MIT — consulta [LICENSE](LICENSE) para más detalles.
+
+---
+
+## Historial de Estrellas
 
 [![Star History Chart](https://api.star-history.com/svg?repos=alirezarezvani/claude-skills&type=Date)](https://star-history.com/#alirezarezvani/claude-skills&Date)
 
 ---
 
-**Built by [Alireza Rezvani](https://alirezarezvani.com)** · [Medium](https://alirezarezvani.medium.com) · [Twitter](https://twitter.com/nginitycloud)
+**Construido por [Alireza Rezvani](https://alirezarezvani.com)** · [Medium](https://alirezarezvani.medium.com) · [Twitter](https://twitter.com/nginitycloud)

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# review-new-skills.sh — Run Tessl + internal auditors on new/changed skills
+# review-new-skills.sh — Ejecutar Tessl + auditores internos en skills nuevos/modificados
 #
-# Usage:
-#   ./scripts/review-new-skills.sh                    # Review all changed skills (vs dev)
-#   ./scripts/review-new-skills.sh engineering/behuman # Review specific skill
-#   ./scripts/review-new-skills.sh --all              # Review ALL skills (slow)
-#   ./scripts/review-new-skills.sh --threshold 80     # Set minimum score (default: 70)
+# Uso:
+#   ./scripts/review-new-skills.sh                    # Revisar todos los skills modificados (vs dev)
+#   ./scripts/review-new-skills.sh engineering/behuman # Revisar un skill específico
+#   ./scripts/review-new-skills.sh --all              # Revisar TODOS los skills (lento)
+#   ./scripts/review-new-skills.sh --threshold 80     # Establecer puntuación mínima (por defecto: 70)
 
 set -euo pipefail
 
@@ -13,7 +13,7 @@ THRESHOLD="${THRESHOLD:-70}"
 SKILL_DIRS=()
 MODE="changed"
 
-# Parse args
+# Analizar argumentos
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --all)
@@ -25,12 +25,12 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --help|-h)
-      echo "Usage: $0 [--all] [--threshold N] [skill-dir ...]"
+      echo "Uso: $0 [--all] [--threshold N] [dir-skill ...]"
       echo ""
-      echo "Options:"
-      echo "  --all          Review all skills (not just changed ones)"
-      echo "  --threshold N  Minimum Tessl score to pass (default: 70)"
-      echo "  skill-dir      Specific skill directory to review"
+      echo "Opciones:"
+      echo "  --all          Revisar todos los skills (no solo los modificados)"
+      echo "  --threshold N  Puntuación mínima de Tessl para pasar (por defecto: 70)"
+      echo "  dir-skill      Directorio de skill específico a revisar"
       exit 0
       ;;
     *)
@@ -41,17 +41,17 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Determine which skills to review
+# Determinar qué skills revisar
 if [ "$MODE" = "all" ]; then
   while IFS= read -r f; do
     dir=$(dirname "$f")
     SKILL_DIRS+=("$dir")
   done < <(find . -name SKILL.md -not -path './.codex/*' -not -path './.gemini/*' -not -path './docs/*' -not -path './eval-workspace/*' -not -path './medium/*' -not -path '*/assets/*' -maxdepth 3 | sed 's|^\./||' | sort)
 elif [ "$MODE" = "changed" ] && [ ${#SKILL_DIRS[@]} -eq 0 ]; then
-  echo "Detecting changed skills vs origin/dev..."
+  echo "Detectando skills modificados vs origin/dev..."
   CHANGED=$(git diff --name-only origin/dev...HEAD 2>/dev/null || git diff --name-only HEAD~1 2>/dev/null || echo "")
   if [ -z "$CHANGED" ]; then
-    echo "No changes detected. Use --all or specify a skill directory."
+    echo "No se detectaron cambios. Usa --all o especifica un directorio de skill."
     exit 0
   fi
   SEEN=()
@@ -68,13 +68,13 @@ elif [ "$MODE" = "changed" ] && [ ${#SKILL_DIRS[@]} -eq 0 ]; then
 fi
 
 if [ ${#SKILL_DIRS[@]} -eq 0 ]; then
-  echo "No skills to review."
+  echo "No hay skills para revisar."
   exit 0
 fi
 
 echo "================================================================"
-echo "  SKILL QUALITY REVIEW"
-echo "  Threshold: ${THRESHOLD}/100"
+echo "  REVISIÓN DE CALIDAD DE SKILLS"
+echo "  Umbral: ${THRESHOLD}/100"
 echo "  Skills: ${#SKILL_DIRS[@]}"
 echo "================================================================"
 echo ""
@@ -85,13 +85,13 @@ RESULTS=()
 
 for skill_dir in "${SKILL_DIRS[@]}"; do
   if [ ! -f "$skill_dir/SKILL.md" ]; then
-    echo "⏭  $skill_dir — no SKILL.md, skipping"
+    echo "⏭  $skill_dir — sin SKILL.md, omitiendo"
     continue
   fi
 
   echo "━━━ $skill_dir ━━━"
 
-  # 1. Tessl review
+  # 1. Revisión de Tessl
   TESSL_SCORE=0
   if command -v tessl &>/dev/null; then
     TESSL_JSON=$(tessl skill review "$skill_dir" --json 2>/dev/null || echo '{}')
@@ -123,13 +123,13 @@ except:
     if [ "$TESSL_SCORE" -ge "$THRESHOLD" ]; then
       echo "  ✅ Tessl:    ${TESSL_SCORE}/100 (desc: ${TESSL_DESC}%, content: ${TESSL_CONTENT}%)"
     else
-      echo "  ⚠️  Tessl:    ${TESSL_SCORE}/100 (desc: ${TESSL_DESC}%, content: ${TESSL_CONTENT}%) — BELOW THRESHOLD"
+      echo "  ⚠️  Tessl:    ${TESSL_SCORE}/100 (desc: ${TESSL_DESC}%, content: ${TESSL_CONTENT}%) — POR DEBAJO DEL UMBRAL"
     fi
   else
-    echo "  ⏭  Tessl:    not installed (npm install -g tessl)"
+    echo "  ⏭  Tessl:    no instalado (npm install -g tessl)"
   fi
 
-  # 2. Structure validation
+  # 2. Validación de estructura
   STRUCT_SCORE=$(python3 engineering/skill-tester/scripts/skill_validator.py "$skill_dir" --json 2>&1 | python3 -c "
 import sys, json
 try:
@@ -138,9 +138,9 @@ try:
 except:
     print('0/ERROR')
 " 2>/dev/null || echo "0/ERROR")
-  echo "  📐 Structure: $STRUCT_SCORE"
+  echo "  📐 Estructura: $STRUCT_SCORE"
 
-  # 3. Script testing
+  # 3. Prueba de scripts
   if [ -d "$skill_dir/scripts" ] && ls "$skill_dir/scripts/"*.py >/dev/null 2>&1; then
     SCRIPT_RESULT=$(python3 engineering/skill-tester/scripts/script_tester.py "$skill_dir" --json 2>&1 | python3 -c "
 import sys, json
@@ -155,7 +155,7 @@ except:
     echo "  🧪 Scripts:  $SCRIPT_RESULT"
   fi
 
-  # 4. Security audit
+  # 4. Auditoría de seguridad
   SEC_RESULT=$(python3 engineering/skill-security-auditor/scripts/skill_security_auditor.py "$skill_dir" --strict --json 2>&1 | python3 -c "
 import sys, json
 try:
@@ -166,28 +166,28 @@ try:
 except:
     print('ERROR')
 " 2>/dev/null || echo "ERROR")
-  echo "  🔒 Security: $SEC_RESULT"
+  echo "  🔒 Seguridad: $SEC_RESULT"
 
-  # Verdict
+  # Veredicto
   if [ "$TESSL_SCORE" -ge "$THRESHOLD" ]; then
     PASS_COUNT=$((PASS_COUNT + 1))
     RESULTS+=("✅ $skill_dir: ${TESSL_SCORE}/100")
   else
     FAIL_COUNT=$((FAIL_COUNT + 1))
-    RESULTS+=("⚠️  $skill_dir: ${TESSL_SCORE}/100 — below ${THRESHOLD}")
+    RESULTS+=("⚠️  $skill_dir: ${TESSL_SCORE}/100 — por debajo de ${THRESHOLD}")
   fi
 
   echo ""
 done
 
 echo "================================================================"
-echo "  SUMMARY"
+echo "  RESUMEN"
 echo "================================================================"
 for r in "${RESULTS[@]}"; do
   echo "  $r"
 done
 echo ""
-echo "  Pass: $PASS_COUNT | Below threshold: $FAIL_COUNT"
+echo "  Aprobados: $PASS_COUNT | Por debajo del umbral: $FAIL_COUNT"
 echo "================================================================"
 
 if [ "$FAIL_COUNT" -gt 0 ]; then
